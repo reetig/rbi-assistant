@@ -1,3 +1,5 @@
 venv/
 data/rbi.db
-__pycache__/,
+__pycache__/
+.env
+data/chroma/
