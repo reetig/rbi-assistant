@@ -1,0 +1,12 @@
+date,label,kind,passed,total
+2026-12-25,baseline,retrieval,15,20
+2026-12-25,active-only,retrieval,15,20
+2026-12-25,chunks-400,retrieval,11,20
+2026-12-25,chunks-600,retrieval,16,20
+2026-12-25,chunks-800,retrieval,17,20
+2026-12-25,strict-800,retrieval,15,20
+2026-12-25,overlap-title,retrieval,16,20
+2026-12-25,glossary,retrieval,17,20
+2026-12-26,entity-filter,retrieval,17,20
+2026-12-26,entity-filter,retrieval,17,20
+2026-12-26,entity-filter,retrieval,17,20
