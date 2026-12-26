@@ -1,11 +1,31 @@
 import csv
+import subprocess
+import sys
 from datetime import datetime
 from pathlib import Path
 
 import streamlit as st
-from rag import answer
+
+st.set_page_config(page_title="RBI Rules Assistant", page_icon="📘")
+
+
+@st.cache_resource(show_spinner="First start: building the search index (1-2 minutes)...")
+def ensure_index():
+    marker = Path("data/chroma/.built")
+    if marker.exists():
+        return True
+    subprocess.run([sys.executable, "build_db.py"], check=True)
+    subprocess.run([sys.executable, "chunk_and_index.py", "800"], check=True)
+    marker.write_text("ok")
+    return True
+
+
+ensure_index()
+
+from rag import answer  # must come after the index exists
 
 FEEDBACK_FILE = Path("feedback/feedback.csv")
+
 
 def save_feedback(question, answer_text, rating):
     FEEDBACK_FILE.parent.mkdir(exist_ok=True)
@@ -15,8 +35,6 @@ def save_feedback(question, answer_text, rating):
         if new:
             w.writerow(["time", "question", "answer", "rating"])
         w.writerow([datetime.now().isoformat(timespec="seconds"), question, answer_text, rating])
-
-st.set_page_config(page_title="RBI Rules Assistant", page_icon="📘")
 
 st.title("RBI Rules Assistant")
 st.info(
@@ -85,7 +103,7 @@ if question:
             st.session_state["rated"] = True
             st.rerun()
     st.divider()
-    
+
 with st.expander("About and limits"):
     st.markdown(
         """

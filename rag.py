@@ -5,7 +5,12 @@ from pathlib import Path
 
 import chromadb
 import ollama
+import os
+import time
+from dotenv import load_dotenv
 
+load_dotenv()
+PROVIDER = os.getenv("LLM_PROVIDER", "ollama")   # "ollama" or "gemini"
 col = chromadb.PersistentClient(path="data/chroma").get_collection("rbi")
 
 SYSTEM = (
@@ -65,7 +70,37 @@ def status_registry():
         lines.append(f"- {title} ({ref}, {d}): {status}. {notes}")
     return "\n".join(lines)
 
-def answer(question, n=5, fix_versions=False, model="llama3.2:3b"):
+
+def generate(system, user, provider=None, model=None):
+    provider = provider or PROVIDER
+    if provider == "gemini":
+        from google import genai
+        from google.genai import types
+        client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+        name = model or os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
+        for attempt in range(3):
+            try:
+                resp = client.models.generate_content(
+                    model=name,
+                    contents=user,
+                    config=types.GenerateContentConfig(system_instruction=system),
+                )
+                return resp.text or "[no response from model]"
+            except Exception:
+                if attempt == 2:
+                    raise
+                time.sleep(15)   # wait and retry, e.g. after a rate-limit error
+    resp = ollama.chat(
+        model=model or "llama3.2:3b",
+        options={"temperature": 0},
+        messages=[
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+    )
+    return resp["message"]["content"]
+
+def answer(question, n=5, fix_versions=False, model=None, provider=None):
     docs, metas = retrieve(question, n, active_only=fix_versions)
     context = ""
     for i, (d, m) in enumerate(zip(docs, metas), 1):
@@ -74,15 +109,9 @@ def answer(question, n=5, fix_versions=False, model="llama3.2:3b"):
     system = SYSTEM
     if fix_versions:
         system += "\n\nDocument status register (authoritative):\n" + status_registry()
-    resp = ollama.chat(
-        model=model,
-        options={"temperature": 0},
-        messages=[
-            {"role": "system", "content": system},
-            {"role": "user", "content": f"Sources:\n{context}\nQuestion: {question}"},
-        ],
-    )
-    return resp["message"]["content"], metas, docs
+    user = f"Sources:\n{context}\nQuestion: {question}"
+    text = generate(system, user, provider, model)
+    return text, metas, docs
 
 def log_score(label, kind, passed, total):
     path = Path("eval/scores.csv")
