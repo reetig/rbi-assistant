@@ -76,6 +76,7 @@ def answer(question, n=5, fix_versions=False, model="llama3.2:3b"):
         system += "\n\nDocument status register (authoritative):\n" + status_registry()
     resp = ollama.chat(
         model=model,
+        options={"temperature": 0},
         messages=[
             {"role": "system", "content": system},
             {"role": "user", "content": f"Sources:\n{context}\nQuestion: {question}"},

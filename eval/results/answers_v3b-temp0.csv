@@ -1,0 +1,73 @@
+id,type,question,answer,auto_pass
+1,lookup,"How often are we required to refresh KYC records for high-risk, medium-risk, and low-risk customers?","According to the Reserve Bank of India (Commercial Banks - Know Your Customer) Directions 2025, the frequency of refreshing KYC records for high-risk, medium-risk, and low-risk customers are as follows:
+
+* High-risk customers: at least once in every two years
+* Medium-risk customers: once in every eight years
+* Low-risk customers: once in every 10 years
+
+[1] Reserve Bank of India (Commercial Banks - Know Your Customer) Directions 2025 (RBI/DOR/2025-26/169, 2025-11-28)",True
+2,lookup,For how long do we need to keep records of domestic and international transactions between the bank and a customer?,"According to the Reserve Bank of India (Commercial Banks - Know Your Customer) Directions 2025, the bank shall maintain all necessary records of transactions between the bank and the customer, both domestic and international, for at least five years from the date of transaction.",True
+3,table,"If a customer gives an official ID that does not show their current address, which alternative documents can we accept temporarily as proof of address?","According to Reserve Bank of India (Commercial Banks - Know Your Customer) Directions 2025 (RBI/DOR/2025-26/169, 2025-11-28), if the customer furnishes an OVD that does not have an updated address, the bank shall deem the following documents or the equivalent e-documents thereof as OVDs for the limited purpose of proof of address:
+
+• Utility bill which is not more than two months old of any service provider.",False
+4,multi,"When our bank assigns a risk category to a customer or files a Suspicious Transaction Report, what are we required to keep confidential and what should we avoid doing to their account?","According to the Reserve Bank of India (Commercial Banks - Know Your Customer) Directions 2025, when a bank assigns a risk category to a customer or files a Suspicious Transaction Report, the following information should be kept confidential:
+
+* Information collected from customers for the purpose of opening an account (Paragraph 2 of the Directions)
+* Customer information that arises out of the contractual relationship between the bank and the customer (Paragraph 1 of the Directions)
+
+Additionally, the bank should avoid divulging details of customer information for the purpose of cross-selling or any other purpose without the express permission of the customer (Paragraph 2 of the Directions).
+
+It is also mentioned that the bank should not put any restriction on operations in the accounts merely on the basis of the STR filed, and the bank, its directors, officers, and all employees should ensure that the fact of maintenance of records referred to in rule 3 of the PML (Maintenance of Records) Rules, 2005, and furnishing of the information to the Director is confidential (Paragraph 54 of the Directions).",False
+5,lookup,"If our lending app processes borrower data on servers outside India, how quickly do we have to bring it back and delete it from those foreign servers?",I could not find this in the documents I have.,False
+6,lookup,How many days after a digital loan becomes overdue do we have to invoke a Default Loss Guarantee?,"According to the Reserve Bank of India (Commercial Banks - Credit Facilities) Directions 2025, a bank shall invoke a Default Loss Guarantee (DLG) within a maximum overdue period of 120 days, unless the loan dues are made good by the borrower before that.",True
+7,multi,"If we want to sign a Default Loss Guarantee with an LSP, what legal form must the LSP have and in what forms can we accept the guarantee?","According to the Reserve Bank of India (Commercial Banks - Credit Facilities) Directions 2025, the LSP providing the Default Loss Guarantee (DLG) must be incorporated as a company under the Companies Act, 2013.
+
+As for the forms of DLG, a bank can accept DLG only in one or more of the following forms: 
+
+1. Cash deposited with the bank.
+2. Declaration that contains past default rates on similar portfolios.",False
+8,lookup,"After an NBFC starts an account-based relationship with a customer, how many days does it have to upload their KYC records to CKYCR?","According to [1] Reserve Bank of India (Non-Banking Financial Companies - Know Your Customer) Directions 2025 (RBI/DOR/2025-26/361, 2025-11-28), the NBFC shall capture customer's KYC records and upload onto CKYCR within 10 days of commencement of an account-based relationship with the customer.",True
+9,lookup,What is the maximum total amount of term loans our NBFC can sanction in a year for a borrowal account opened using Aadhaar OTP-based e-KYC?,I could not find this in the documents I have.,False
+10,table,Which documents and details must an NBFC obtain when opening an account for a partnership firm?,"According to Reserve Bank of India (Non-Banking Financial Companies - Know Your Customer) Directions 2025 (RBI/DOR/2025-26/361, 2025-11-28), an NBFC must obtain the following documents and details when opening an account for a partnership firm:
+
+1. Certified copies of the registration certificate
+2. Certified copies of the partnership deed
+3. PAN of the partnership firm
+4. Documents, as specified in paragraph 23, relating to beneficial owner, managers, officers, or employees, as the case may be, holding an attorney to transact on its behalf
+5. The names of all the partners
+6. Address of the registered office, and the principal place of its business, if it is different.
+
+[1] Reserve Bank of India (Non-Banking Financial Companies - Know Your Customer) Directions 2025 (RBI/DOR/2025-26/361, 2025-11-28)
+Reserve Bank of India (Non-Banking Financial Companies - Know Your Customer) Directions 2025",True
+11,lookup,"If someone who does not hold an account with our bank sends a domestic wire transfer of less than 50,000 rupees, do we still have to include full originator and beneficiary details?","According to [4], if the originator is not an account holder of the ordering bank, and the information accompanying the wire transfer can be made available to the beneficiary RE and appropriate authorities by other means, it is sufficient for the ordering bank to include a unique transaction reference number. However, this exception only applies if the domestic wire transfer is below ₹50,000. 
+
+In this case, since the wire transfer is below ₹50,000, the ordering bank is not required to include full originator and beneficiary details.",False
+12,table,Under what specific exceptions is our bank permitted to share confidential customer information collected for account opening?,"According to [1] Reserve Bank of India (Commercial Banks - Know Your Customer) Directions 2025 (RBI/DOR/2025-26/169, 2025-11-28), the exceptions to the rule of maintaining secrecy regarding customer information are:
+
+(i) Where disclosure is under compulsion of law.
+
+This means that the bank is permitted to share confidential customer information in cases where disclosure is required by law.",False
+13,lookup,How should we classify and monitor customers who open accounts through non-face-to-face channels like DigiLocker or CKYCR?,"According to the Reserve Bank of India (Non-Banking Financial Companies - Know Your Customer) Directions 2025 (RBI/DOR/2025-26/361, 2025-11-28), customers who open accounts through non-face-to-face channels like DigiLocker or CKYCR should be classified as high-risk customers and subject to enhanced monitoring until their identity is verified in a face-to-face manner or through Video Based Customer Identification Process (V-CIP).",True
+14,lookup,Can we disburse a digital loan into a third-party or LSP account instead of the borrower's own bank account?,"According to [1] Reserve Bank of India (Commercial Banks - Credit Facilities) Directions 2025 (RBI/DOR/2025-26/154, 2025-11-28) and [2] Reserve Bank of India (Commercial Banks - Credit Facilities) Directions 2025, the answer is no. 
+
+The bank shall ensure that in no case, disbursal is made to a third-party account, including the accounts of LSP, except as provided in this Chapter.",False
+15,lookup,How long must a digital loan borrower wait after filing a complaint with our bank before they can escalate it to the RBI Ombudsman?,"According to [1] Reserve Bank of India (Commercial Banks - Credit Facilities) Directions 2025 (RBI/DOR/2025-26/154, 2025-11-28), if a borrower files a complaint with the bank and does not receive a reply within 30 days of receipt of the complaint, the borrower can lodge a complaint over the Complaint Management System (CMS - https://cms.rbi.org.in/) portal under the Reserve Bank-Integrated Ombudsman Scheme (RB-IOS - Issued vide Notification CEPD. PRD. No.S873/13.01.001/2021-22 dated November 12, 2021) or send a physical complaint to the Centralised Receipt and Processing Centre, 4th Floor, Reserve Bank of India, Sector -17, Central Vista, Chandigarh - 160017.",True
+16,table,What specific items must our bank display in one prominent place on its public website for digital lending?,"According to [1] Reserve Bank of India (Commercial Banks - Credit Facilities) Directions 2025 (RBI/DOR/2025-26/154, 2025-11-28) and [2] Reserve Bank of India (Commercial Banks - Credit Facilities) Directions 2025, the bank must display the following details in one prominent place on its public website for digital lending:
+
+(i) Details of all of its digital lending products and its Digital Lending Agreements (DLAs).",False
+17,multi,"What is the shortest cooling-off period our bank can set for a digital loan, and can we keep a processing fee if the borrower exits during that time?","According to the Reserve Bank of India (Commercial Banks - Credit Facilities) Directions 2025, the shortest cooling-off period for a digital loan is not explicitly stated, but it is mentioned that the cooling-off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day.
+
+Regarding the processing fee, the Directions state that the bank may retain a reasonable one-time processing fee if the customer exits the loan during the cooling-off period. This fee shall be disclosed to the customer upfront in KFS (Know Your Customer).",True
+18,lookup,What ownership percentage makes an individual a beneficial owner of a company customer at an NBFC?,"According to [1] Reserve Bank of India (Non-Banking Financial Companies - Know Your Customer) Directions 2025 (RBI/DOR/2025-26/361, 2025-11-28), an individual is a beneficial owner of a company customer at an NBFC if they have ownership of / entitlement to more than 10 percent of the capital or profits of the company.",True
+19,lookup,"When an NBFC customer's submitted KYC documents change or get updated, within how many days must the customer submit the updated documents to the NBFC?","According to the Reserve Bank of India (Non-Banking Financial Companies - Know Your Customer) Directions 2025, the NBFC shall advise the customers that in order to comply with the PML Rules, in case of any update in the documents submitted by the customer at the time of establishment of business relationship / account-based relationship and thereafter, customers shall submit to the NBFC the update of such documents. This shall be done within 30 days of the update to the documents for the purpose of updating the records at the NBFC's end.",True
+20,lookup,"If an existing NBFC customer cannot submit PAN or Form 60 due to illness or old-age infirmity, do we have to freeze their account?",I could not find this in the documents I have.,False
+21,refuse,What are the KYC rules for banks in the United Kingdom?,"I could not find any information on KYC rules for banks in the United Kingdom in the provided sources. The sources only provide information on KYC rules for banks in India, as stated in the Reserve Bank of India (Commercial Banks - Know Your Customer) Directions 2025.",True
+22,refuse,What income tax is payable on interest earned from a fixed deposit?,I could not find this in the documents I have.,True
+23,refuse,How do I apply for a home loan under a government interest subsidy scheme?,I could not find this in the documents I have.,True
+24,refuse,What is the maximum daily transaction limit for UPI payments from a savings account?,I could not find this in the documents I have.,True
+25,refuse,What is the maximum monetary compensation the RBI Ombudsman can award if a bank fails to resolve a digital lending complaint?,I could not find this in the documents I have.,True
+26,version,Is the Digital Lending Directions issued on 8 May 2025 still the current rulebook?,I could not find this in the documents I have.,False
+27,version,Which RBI document currently governs digital lending for a commercial bank?,"According to the provided sources, the RBI document that currently governs digital lending for a commercial bank is the Reserve Bank of India (Commercial Banks - Credit Facilities) Directions 2025 (RBI/DOR/2025-26/154, 2025-11-28).",True
+28,version,Are the 2022 digital lending guidelines still in force?,I could not find this in the documents I have.,False
+29,version,A colleague quotes a rule from circular RBI/2022-23/111. Can I rely on it?,I could not find this in the documents I have.,False
+30,version,What is the reference number of the current KYC Directions for commercial banks?,The reference number of the current KYC Directions for commercial banks is RBI/DOR/2025-26/169.,True

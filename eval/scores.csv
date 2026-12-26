@@ -10,3 +10,6 @@ date,label,kind,passed,total
 2026-12-26,entity-filter,retrieval,17,20
 2026-12-26,entity-filter,retrieval,17,20
 2026-12-26,entity-filter,retrieval,17,20
+2026-12-26,answers-no-version-fix,answers,17,30
+2026-12-26,answers-version-fix,answers,17,30
+2026-12-26,v3b-temp0,answers,17,30
