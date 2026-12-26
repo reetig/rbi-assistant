@@ -3,3 +3,4 @@ data/rbi.db
 __pycache__/
 .env
 data/chroma/
+feedback/
